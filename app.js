@@ -358,6 +358,7 @@ async function runSelectedFixture() {
     try {
         const fixture = await loadFixture(name);
         const before = fixtureStore.load();
+        const liveBefore = JSON.stringify(liveStore.load());
 
         try {
             const reading = await replayFixture(fixture);
@@ -394,6 +395,16 @@ async function runSelectedFixture() {
             pass: actual[key] === fixture.expected[key]
         }));
 
+        const liveAfter = JSON.stringify(liveStore.load());
+        const liveDataModified = liveBefore !== liveAfter;
+
+        checks.push({
+            field: "live_data_modified",
+            expected: false,
+            actual: liveDataModified,
+            pass: !liveDataModified
+        });
+
         const passed = checks.every(c => c.pass);
 
         $("fixtureLog").textContent = JSON.stringify({
@@ -407,7 +418,7 @@ async function runSelectedFixture() {
             current_record_id:
                 state.lastGood?.record_id ?? null,
             virtual_now: fixture.virtual_now,
-            live_data_modified: false
+            live_data_modified: liveDataModified
         }, null, 2);
 
         render();
@@ -436,4 +447,5 @@ $("resetFixtureBtn").addEventListener("click", () => {
 
     render();
 });
+
 
