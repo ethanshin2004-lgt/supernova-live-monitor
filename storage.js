@@ -49,7 +49,15 @@ export class ReadingStore {
 
         const previous = state.records[index];
 
-        const record = {
+        const protectedRecord = this.mode === "live"
+            ? (state.sealedRecords ?? []).find(
+                r =>
+                    r.signal_id === reading.signal_id &&
+                    r.record_date === reading.record_date
+            )
+            : null;
+
+        const record = protectedRecord ?? {
             ...reading,
             record_id: previous?.record_id ??
                 crypto.randomUUID()
@@ -65,7 +73,7 @@ export class ReadingStore {
             (a, b) => a.record_date.localeCompare(b.record_date)
         );
 
-        state.lastGood = record;
+        state.lastGood = { ...reading, record_id: record.record_id };
 
         state.status = {
             freshness: "fresh",
@@ -172,3 +180,4 @@ export class ReadingStore {
 
 export const liveStore = new ReadingStore("live");
 export const fixtureStore = new ReadingStore("fixture");
+

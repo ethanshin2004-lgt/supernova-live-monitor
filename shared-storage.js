@@ -64,6 +64,38 @@ export async function loadSharedHistory() {
         });
     }
 
+    const sealedResponse = await fetch(
+        "./data/sealed-records.json",
+        { cache: "no-store" }
+    );
+
+    if (!sealedResponse.ok) {
+        throw new Error("Sealed records unavailable");
+    }
+
+    const sealedRaw = await sealedResponse.text();
+    const sealed = JSON.parse(
+        sealedRaw.replace(/^\uFEFF/, "")
+    );
+
+    if (sealed.version !== 1 || !Array.isArray(sealed.records)) {
+        throw new Error("Invalid sealed records");
+    }
+
+    local.sealedRecords = sealed.records;
+
+    for (const record of sealed.records) {
+        const key =
+            `${record.signal_id}:${record.record_date}`;
+
+        merged.set(key, record);
+    }
+
+    console.info(
+        "SEALED RECORDS LOADED:",
+        sealed.records.length
+    );
+
     local.records = [...merged.values()].sort(
         (a, b) => a.record_date.localeCompare(b.record_date)
     );
@@ -88,3 +120,4 @@ export async function loadSharedHistory() {
 
     return local;
 }
+

@@ -23,6 +23,19 @@ if (
     throw new Error("Invalid live history");
 }
 
+const sealedRaw = await readFile(
+    new URL("../data/sealed-records.json", import.meta.url),
+    "utf8"
+);
+
+const sealed = JSON.parse(
+    sealedRaw.replace(/^\uFEFF/, "")
+);
+
+if (sealed.version !== 1 || !Array.isArray(sealed.records)) {
+    throw new Error("Invalid sealed records");
+}
+
 const beforeCount = state.records.length;
 
 try {
@@ -36,14 +49,20 @@ try {
 
     const previous = state.records[index];
 
-    const record = {
+    const protectedRecord = sealed.records.find(
+        r =>
+            r.signal_id === reading.signal_id &&
+            r.record_date === reading.record_date
+    );
+
+    const record = protectedRecord ?? {
         ...reading,
         record_id: previous?.record_id ?? randomUUID()
     };
 
     if (index >= 0) {
         state.records[index] = record;
-        console.log("ACTION: UPDATE");
+        console.log(protectedRecord ? "ACTION: SEALED PRESERVED" : "ACTION: UPDATE");
     } else {
         state.records.push(record);
         console.log("ACTION: INSERT");
@@ -95,3 +114,4 @@ console.log("CURRENT COUNT:", state.records.length);
 console.log("FRESHNESS:", state.status.freshness);
 console.log("ERROR CODE:", state.status.error_code);
 console.log("HISTORY SAVE COMPLETE");
+
