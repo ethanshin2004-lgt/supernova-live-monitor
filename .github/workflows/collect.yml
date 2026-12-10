@@ -29,8 +29,11 @@ jobs:
       - name: Collect real weather data
         run: node scripts/collect.mjs
 
-      - name: Validate persistent history
-        run: node scripts/verify.mjs
+      - name: Install validation dependencies
+        run: npm ci
+
+      - name: Validate persistent history and official schemas
+        run: npm test
 
       - name: Commit updated history
         run: |
@@ -45,3 +48,4 @@ jobs:
             git commit -m "chore: update real weather history"
             git push
           fi
+
