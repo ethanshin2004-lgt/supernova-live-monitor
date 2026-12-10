@@ -1,4 +1,5 @@
-﻿import { loadFixture, replayFixture } from "./fixture.js";
+﻿import { loadSharedHistory } from "./shared-storage.js";
+import { loadFixture, replayFixture } from "./fixture.js";
 import { CONFIG } from "./config.js";
 import { fetchLive } from "./monitor.js";
 import { liveStore, fixtureStore } from "./storage.js";
@@ -325,8 +326,18 @@ $("resetFixtureBtn").disabled = false;
 updateClock();
 setInterval(updateClock, 1000);
 
-render();
-refreshLive();
+async function initialize() {
+    try {
+        await loadSharedHistory();
+    } catch (error) {
+        console.warn("Shared history unavailable:", error);
+    }
+
+    render();
+    await refreshLive();
+}
+
+initialize();
 
 setInterval(refreshLive, CONFIG.refreshIntervalMs);
 
@@ -425,3 +436,4 @@ $("resetFixtureBtn").addEventListener("click", () => {
 
     render();
 });
+
