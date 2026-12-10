@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUPERNOVA Live Monitor</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo">S</div>
+            <div>
+                <h1>SUPERNOVA</h1>
+                <p>LIVE MONITORING SYSTEM / T04</p>
+            </div>
+        </div>
+        <div id="clock">--:--:-- KST</div>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <p class="eyebrow">EXTERNAL DATA MONITORING</p>
+            <h2>오늘의 진짜 정보판</h2>
+            <p>실시간 외부 데이터 조회 및 장애 복구 시스템</p>
+        </section>
+
+        <nav class="tabs">
+            <button id="liveTab" class="active">LIVE DATA</button>
+            <button id="fixtureTab">FIXTURE LAB</button>
+        </nav>
+
+        <div id="modeBanner" class="banner">
+            LIVE MODE - 실제 공개 데이터
+        </div>
+
+        <section class="dashboard">
+            <article class="panel main-panel">
+                <p class="eyebrow">CURRENT READING</p>
+                <h2 id="signalName">서울 현재 기온</h2>
+                <div class="reading">
+                    <span id="currentValue">--</span>
+                    <span id="currentUnit"></span>
+                </div>
+                <div id="freshness" class="status">WAITING</div>
+
+                <dl class="metadata">
+                    <dt>데이터 출처</dt>
+                    <dd id="sourceName">--</dd>
+                    <dt>원천 데이터 시각</dt>
+                    <dd id="sourceTime">--</dd>
+                    <dt>마지막 정상 조회</dt>
+                    <dd id="fetchedAt">--</dd>
+                    <dt>최근 조회 시도</dt>
+                    <dd id="attemptedAt">--</dd>
+                    <dt>기준 시간대</dt>
+                    <dd id="timezone">Asia/Seoul</dd>
+                    <dt>원천 URL</dt>
+                    <dd><a id="sourceLink" target="_blank"
+                        rel="noopener noreferrer">--</a></dd>
+                </dl>
+
+                <button id="refreshBtn" class="primary">
+                    데이터 조회 / 다시 시도
+                </button>
+            </article>
+
+            <article class="panel">
+                <p class="eyebrow">SYSTEM HEALTH</p>
+                <h2>시스템 상태</h2>
+                <dl class="metadata">
+                    <dt>Freshness</dt>
+                    <dd id="healthFreshness">--</dd>
+                    <dt>Error Code</dt>
+                    <dd id="errorCode">--</dd>
+                    <dt>응답 시간</dt>
+                    <dd id="latency">--</dd>
+                </dl>
+                <p id="statusMessage" class="message"
+                   role="status" aria-live="polite">
+                    데이터 조회 대기 중
+                </p>
+            </article>
+
+            <article class="panel">
+                <p class="eyebrow">DAILY RECORDS</p>
+                <div id="recordCount" class="metric">0</div>
+                <p>저장된 일별 기록</p>
+            </article>
+
+            <article class="panel">
+                <p class="eyebrow">DAY-OVER-DAY</p>
+                <div id="dailyDelta" class="metric">--</div>
+                <p id="comparisonText">비교할 기록이 부족합니다.</p>
+            </article>
+        </section>
+
+        <section class="panel">
+            <p class="eyebrow">DATA TREND</p>
+            <h2>일별 데이터 변화</h2>
+            <div id="chart" class="chart">
+                데이터 조회 대기 중
+            </div>
+        </section>
+
+        <section class="panel">
+            <p class="eyebrow">DAILY HISTORY</p>
+            <h2>일별 저장 기록</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>기준 날짜</th>
+                            <th>저장값</th>
+                            <th>원천 시각</th>
+                            <th>조회 시각</th>
+                            <th>Record ID</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="fixturePanel" class="panel" hidden>
+            <p class="eyebrow">SYNTHETIC TEST ENVIRONMENT</p>
+            <h2>공식 Fixture 테스트</h2>
+            <p>합성 테스트는 실제 기록에 영향을 주지 않습니다.</p>
+
+            <div class="fixture-controls">
+                <select id="fixtureSelect">
+                    <option value="normal-d1-a">NORMAL-D1-A</option>
+                    <option value="normal-d1-b">NORMAL-D1-B</option>
+                    <option value="normal-d2">NORMAL-D2</option>
+                    <option value="timeout">TIMEOUT</option>
+                    <option value="auth-401">AUTH-401</option>
+                    <option value="rate-429">RATE-429</option>
+                    <option value="offline">OFFLINE</option>
+                    <option value="schema-break">SCHEMA-BREAK</option>
+                    <option value="recover-d2">RECOVER-D2</option>
+                </select>
+                <button id="runFixtureBtn" class="primary">
+                    Fixture 실행
+                </button>
+                <button id="resetFixtureBtn" class="danger">
+                    합성 상태 초기화
+                </button>
+            </div>
+
+            <pre id="fixtureLog">TEST LAB READY</pre>
+        </section>
+
+        <section class="panel">
+            <p class="eyebrow">DATA POLICY</p>
+            <p>비개인 공개 데이터만 사용합니다.</p>
+            <p>실제 데이터와 합성 테스트 기록은 분리됩니다.</p>
+            <p>외부 API 비밀키를 사용하지 않습니다.</p>
+        </section>
+    </main>
+
+    <footer>
+        SUPERNOVA LIVE MONITOR v1.0.0
+        | T04 | ASIA/SEOUL
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
