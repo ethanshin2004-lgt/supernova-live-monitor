@@ -272,3 +272,32 @@ supernova-live-monitor/
 
 SUPERNOVA Live Monitor
 T04 External Data Monitoring Dashboard
+
+## 공개 서비스 및 배포 검증
+
+- 공개 대시보드: https://ethanshin2004-lgt.github.io/supernova-live-monitor/
+- GitHub 저장소: https://github.com/ethanshin2004-lgt/supernova-live-monitor
+- GitHub Actions: https://github.com/ethanshin2004-lgt/supernova-live-monitor/actions
+
+### 2026-12-10 검증 결과
+
+| 검증 항목 | 결과 |
+|---|---|
+| GitHub Pages HTTPS 배포 | PASS |
+| 비로그인 시크릿 창 접속 | PASS |
+| GitHub Actions 원격 데이터 수집 | PASS |
+| 영속 저장 검증 | 19/19 PASS |
+| 공식 JSON Schema 기반 검증 | 25/25 PASS |
+| 자동 Commit 및 Push | PASS |
+| 공개 JSON 동기화 | PASS |
+| 브라우저 Console 오류 검사 | PASS |
+| Network API 요청 검사 | PASS |
+| API 인증 정보 노출 검사 | PASS |
+| TIMEOUT 장애 재현 | PASS |
+| 재시도 버튼을 통한 장애 복구 | PASS |
+| 실제 데이터와 합성 데이터 분리 | PASS |
+| 첫째 날 봉인 기록 보존 | PASS |
+
+첫째 날 실제 저장값은 4°C이며, 실시간 조회값과 별도로 보존된다.
+둘째 날 실제 데이터 및 과정 영수증은 별도 날짜에 확보한다.
+
