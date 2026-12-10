@@ -8,6 +8,7 @@ const $ = id => document.getElementById(id);
 
 let mode = "live";
 let busy = false;
+let fixtureBusy = false;
 let latency = null;
 
 const messages = {
@@ -208,6 +209,14 @@ function render() {
             " 마지막 정상값을 유지합니다.";
     }
 
+    $("retryBtn").hidden = status?.freshness !== "stale";
+
+    $("retryBtn").disabled = busy || fixtureBusy;
+
+    $("retryBtn").textContent = mode === "live"
+        ? "다시 시도 / 데이터 재조회"
+        : "다시 시도 / 장애 복구";
+
     $("recordCount").textContent = records.length;
 
     const comparison = reading
@@ -344,7 +353,7 @@ setInterval(refreshLive, CONFIG.refreshIntervalMs);
 console.info("SUPERNOVA LIVE MONITOR ONLINE");
 
 
-let fixtureBusy = false;
+
 
 async function runSelectedFixture() {
     if (fixtureBusy || mode !== "fixture") return;
@@ -449,3 +458,33 @@ $("resetFixtureBtn").addEventListener("click", () => {
 });
 
 
+
+$("retryBtn").addEventListener("click", async () => {
+    if (busy || fixtureBusy) return;
+
+    $("retryBtn").disabled = true;
+    $("retryBtn").textContent = "복구 중...";
+
+    try {
+        if (mode === "live") {
+            await refreshLive();
+        } else {
+            const select = $("fixtureSelect");
+
+            const recovery = [...select.options].find(
+                option => /recover-d2/i.test(option.value)
+            );
+
+            if (!recovery) {
+                throw new Error("Recovery fixture not found");
+            }
+
+            select.value = recovery.value;
+            await runSelectedFixture();
+        }
+    } catch (error) {
+        console.error("Recovery failed:", error);
+    } finally {
+        render();
+    }
+});

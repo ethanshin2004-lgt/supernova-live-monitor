@@ -346,3 +346,24 @@ footer {
         padding: 18px;
     }
 }
+
+.retry-button {
+    width: 100%;
+    margin-top: 14px;
+    padding: 13px 18px;
+    background: #422006;
+    border: 1px solid var(--yellow);
+    color: var(--yellow);
+    font-weight: 700;
+    border-radius: 8px;
+}
+
+.retry-button:hover {
+    background: #713f12;
+    border-color: var(--yellow);
+}
+
+.retry-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
