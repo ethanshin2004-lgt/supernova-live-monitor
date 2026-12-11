@@ -1,4 +1,4 @@
-﻿{
+{
     "version":  1,
     "records":  [
                     {
@@ -12,6 +12,18 @@
                         "record_timezone":  "Asia/Seoul",
                         "record_date":  "2026-12-10",
                         "record_id":  "a72f62c3-437e-4c28-9058-92342fca9da6"
+                    },
+                    {
+                        "signal_id":  "seoul-temperature",
+                        "normalized_value":  3.2,
+                        "unit":  "°C",
+                        "source_name":  "Open-Meteo",
+                        "source_url":  "https://api.open-meteo.com/v1/forecast?latitude=37.5665\u0026longitude=126.9780\u0026current=temperature_2m\u0026timezone=Asia%2FSeoul",
+                        "source_time":  "2026-12-11T00:30:00.000Z",
+                        "fetched_at":  "2026-12-11T00:34:06.448Z",
+                        "record_timezone":  "Asia/Seoul",
+                        "record_date":  "2026-12-11",
+                        "record_id":  "bd2efa59-31a8-4fd5-bbca-f5c04b61fcd9"
                     }
                 ]
 }
