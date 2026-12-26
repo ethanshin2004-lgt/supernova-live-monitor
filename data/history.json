@@ -205,23 +205,35 @@
       "record_timezone": "Asia/Seoul",
       "record_date": "2026-12-26",
       "record_id": "e8b36f10-307b-4802-94f1-59c42edf39ed"
+    },
+    {
+      "signal_id": "seoul-temperature",
+      "normalized_value": -11,
+      "unit": "°C",
+      "source_name": "Open-Meteo",
+      "source_url": "https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m&timezone=Asia%2FSeoul",
+      "source_time": "2026-12-26T16:15:00.000Z",
+      "fetched_at": "2026-12-26T16:29:51.910Z",
+      "record_timezone": "Asia/Seoul",
+      "record_date": "2026-12-27",
+      "record_id": "658aab3a-7933-4eae-b78e-c5cb8ad3a479"
     }
   ],
   "lastGood": {
     "signal_id": "seoul-temperature",
-    "normalized_value": -9,
+    "normalized_value": -11,
     "unit": "°C",
     "source_name": "Open-Meteo",
     "source_url": "https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m&timezone=Asia%2FSeoul",
-    "source_time": "2026-12-26T10:00:00.000Z",
-    "fetched_at": "2026-12-26T10:14:13.128Z",
+    "source_time": "2026-12-26T16:15:00.000Z",
+    "fetched_at": "2026-12-26T16:29:51.910Z",
     "record_timezone": "Asia/Seoul",
-    "record_date": "2026-12-26",
-    "record_id": "e8b36f10-307b-4802-94f1-59c42edf39ed"
+    "record_date": "2026-12-27",
+    "record_id": "658aab3a-7933-4eae-b78e-c5cb8ad3a479"
   },
   "status": {
     "freshness": "fresh",
     "error_code": "none"
   },
-  "lastAttemptAt": "2026-12-26T10:14:13.128Z"
+  "lastAttemptAt": "2026-12-26T16:29:51.910Z"
 }
